@@ -1,6 +1,7 @@
 'use strict';
 
-const API_BASE = 'http://localhost:5001/api';
+// const API_BASE = 'http://localhost:5001/api';
+const API_BASE = 'https://5mp70q2s-5001.inc1.devtunnels.ms/api';
 
 /* ─── Shared helpers ─────────────────────────────────────────── */
 
@@ -73,7 +74,10 @@ function initRegister() {
     try {
       const res = await fetch(`${API_BASE}/auth/register`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Tunnel-Skip-AntiPhishing-Page': 'true',
+        },
         body: JSON.stringify({ email, password }),
       });
 
@@ -131,7 +135,10 @@ function initLogin() {
     try {
       const res = await fetch(`${API_BASE}/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Tunnel-Skip-AntiPhishing-Page': 'true',
+        },
         body: JSON.stringify({ email, password }),
       });
 

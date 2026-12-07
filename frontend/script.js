@@ -61,9 +61,12 @@ let PRODUCTS = [];
  * internal product schema. Falls back to an empty array on error
  * so the rest of the app degrades gracefully (empty grid, no crash).
  */
+//http://localhost:5001/api/products
 async function loadProductsFromAPI() {
   try {
-    const res = await fetch('http://localhost:5001/api/products');
+    const res = await fetch('https://5mp70q2s-5001.inc1.devtunnels.ms/api/products', {
+      headers: { 'X-Tunnel-Skip-AntiPhishing-Page': 'true' },
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
 
@@ -1244,9 +1247,12 @@ if (heroTryARBtn) {
     showTyping();
 
     try {
-      const res = await fetch('http://localhost:5001/api/ai/chat', {
+      const res = await fetch('https://5mp70q2s-5001.inc1.devtunnels.ms/api/ai/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Tunnel-Skip-AntiPhishing-Page': 'true',
+        },
         body: JSON.stringify({
           prompt: text,
           // Send the integer DB primary key so the backend can query

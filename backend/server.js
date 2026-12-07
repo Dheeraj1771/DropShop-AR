@@ -18,11 +18,9 @@ const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 // ── Middleware ──────────────────────────────────────────────────────────────
 
 app.use(cors({
-  // Tighten this to your front-end origin in production,
-  // e.g. 'https://your-github-pages-url'
-  origin: process.env.CORS_ORIGIN || '*',
+  origin: '*',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Tunnel-Skip-AntiPhishing-Page'],
 }));
 
 app.use(express.json());
